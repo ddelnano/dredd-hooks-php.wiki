@@ -98,12 +98,15 @@ Hooks::after('/users > GET', function(&$transaction) use($manager) {
 ```
 
 ##Running the example
+1. Install dredd globally
+`npm install -g dredd`
+
 1. Clone the repository locally
 
-2. Change into the `examples/laravel` directory.
+3. Change into the `examples/laravel` directory.
 
-3. Install the dependencies with composer
+4. Install the dependencies with composer
 `composer install`
 
-4. Run dredd with dredd-hooks-php
+5. Run dredd with dredd-hooks-php
 `dredd ./laravel.apib http://localhost:8001 --server "php -S 0.0.0.0:8001 -t public/" --language vendor/bin/dredd-hooks-php --hookfiles tests/dredd/hooks/hookfile.php`
