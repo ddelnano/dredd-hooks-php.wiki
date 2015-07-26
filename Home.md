@@ -10,7 +10,7 @@ This guide will help you get up and running with Dredd using the `dredd-hooks-ph
 
 
 ##Examples
-- [Laravel](https://github.com/ddelnano/dredd-hooks-php/wiki/Laravel_Example)
+- [Laravel](https://github.com/ddelnano/dredd-hooks-php/wiki/Laravel-Example)
 
 ##Help
 
