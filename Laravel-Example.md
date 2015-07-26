@@ -101,7 +101,8 @@ Hooks::after('/users > GET', function(&$transaction) use($manager) {
 1. Install dredd globally
 `npm install -g dredd`
 
-1. Clone the repository locally
+1. Clone the repository
+`git clone https://github.com/ddelnano/dredd-hooks-php.git`
 
 3. Change into the `examples/laravel` directory.
 
