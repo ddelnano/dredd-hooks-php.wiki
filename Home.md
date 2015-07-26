@@ -5,7 +5,7 @@ Make sure you are familiar with [Dredd](https://github.com/apiaryio/dredd) and [
 This guide will help you get up and running with Dredd using the `dredd-hooks-php` tool to provide hooks into Dredd events.
 
 ##Getting Started
-1. [Intoduction]()
+1. [Introduction](https://github.com/ddelnano/dredd-hooks-php/wiki/Home/Introduction)
 2. [Dredd and dredd-hooks-php lifecycle]()
 3. [Installation]()
 
