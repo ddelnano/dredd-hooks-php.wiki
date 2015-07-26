@@ -4,7 +4,9 @@ It shows how dredd-hooks-php can be utilized to seed a database for API endpoint
 
 ##Important details
 
-1. The laravel.apib file 
+All of the files referenced in this section assume the root directory is `examples/laravel`
+
+The laravel.apib file 
 
 ```
 # My Api
@@ -28,7 +30,7 @@ It shows how dredd-hooks-php can be utilized to seed a database for API endpoint
         }
 ```
 
-2. The laravel routes file (app/Http/routes.php)
+The laravel routes file (app/Http/routes.php)
 
 ```php
 <?php
