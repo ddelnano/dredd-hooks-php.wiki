@@ -103,8 +103,5 @@ Hooks::after('/users > GET', function(&$transaction) use($manager) {
 3. Install the dependencies with composer
 `composer install`
 
-4. Run the database migrations on the sqlite database
-`php artisan migrate:refresh`
-
-5. Run dredd with dredd-hooks-php
+4. Run dredd with dredd-hooks-php
 `dredd ./laravel.apib http://localhost:8001 --server "php -S 0.0.0.0:8001 -t public/" --language vendor/bin/dredd-hooks-php --hookfiles tests/dredd/hooks/hookfile.php`
