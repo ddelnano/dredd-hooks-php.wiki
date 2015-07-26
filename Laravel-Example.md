@@ -4,7 +4,7 @@ It shows how dredd-hooks-php can be utilized to seed a database for API endpoint
 
 ##Important details
 
-1. The apiary.apr file
+1. The laravel.apib file 
 
 ```
 # My Api
@@ -28,13 +28,14 @@ It shows how dredd-hooks-php can be utilized to seed a database for API endpoint
         }
 ```
 
-2. The laravel routes file
+2. The laravel routes file (app/Http/routes.php)
 
 ```php
 <?php
 
 use App\User;
 use Illuminate\Http\Response;
+
 Route::get('/user', function () {
     $data = json_encode([
         'user' => [
@@ -44,6 +45,7 @@ Route::get('/user', function () {
     ]);
     return (new Response($data, 200))->header('Content-Type', 'application/json;charset=utf-8');
 });
+
 Route::get('/users', function() {
     $users = User::all();
     return (new Response(['users' => $users], 200))->header('Content-Type', 'application/json;charset=utf-8');
@@ -54,7 +56,7 @@ This file defines the two routes expected in the api blueprint file.  As you can
 
 The following hookfile uses Laravel's database manager along with another composer package `laracasts/testdummy` that allows for easily creating fixtures.  dredd-hooks-php does not lock you into using any specific package.  If you wanted to use something like [Doctrine ORM](http://www.doctrine-project.org/projects/orm.html) you would just need to instantiate the necessary class with the proper database configuration and then seed the database in which ever hook you need.
 
-Here is the hookfile
+Here is the hookfile (tests/dredd/hooks/hookfile.php)
 ```php
 <?php
 
@@ -105,4 +107,4 @@ Hooks::after('/users > GET', function(&$transaction) use($manager) {
 `php artisan migrate:refresh`
 
 5. Run dredd with dredd-hooks-php
-`dredd ./apiary.apib.original http://localhost:8001 --server "php -S 0.0.0.0:8001 -t public/" --language vendor/bin/dredd-hooks-php --hookfiles tests/dredd/hooks/hookfile.php`
+`dredd ./laravel.apib http://localhost:8001 --server "php -S 0.0.0.0:8001 -t public/" --language vendor/bin/dredd-hooks-php --hookfiles tests/dredd/hooks/hookfile.php`
