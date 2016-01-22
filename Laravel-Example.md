@@ -35,65 +35,76 @@ The laravel routes file (app/Http/routes.php)
 ```php
 <?php
 
+/*
+|--------------------------------------------------------------------------
+| Routes File
+|--------------------------------------------------------------------------
+|
+| Here is where you will register all of the routes in an application.
+| It's a breeze. Simply tell Laravel the URIs it should respond to
+| and give it the controller to call when that URI is requested.
+|
+*/
+
 use App\User;
 use Illuminate\Http\Response;
 
+Route::get('/', function () {
+    return view('welcome');
+});
+
 Route::get('/user', function () {
+
     $data = json_encode([
         'user' => [
             'name' => 'John Doe',
             'age' => 22
         ]
     ]);
+
     return (new Response($data, 200))->header('Content-Type', 'application/json;charset=utf-8');
 });
 
 Route::get('/users', function() {
+
     $users = User::all();
+
     return (new Response(['users' => $users], 200))->header('Content-Type', 'application/json;charset=utf-8');
 });
 ```
 
 This file defines the two routes expected in the api blueprint file.  As you can see, the `/user` endpoint has the output hardcoded.  The `/users` endpoint however retrieves data from the database.  In order to seed the database before Dredd hits the endpoint, we can use a before hook.
 
-The following hookfile uses Laravel's database manager along with another composer package `laracasts/testdummy` that allows for easily creating fixtures.  dredd-hooks-php does not lock you into using any specific package.  If you wanted to use something like [Doctrine ORM](http://www.doctrine-project.org/projects/orm.html) you would just need to instantiate the necessary class with the proper database configuration and then seed the database in which ever hook you need.
+The following hookfile uses Laravel's built in factory function to seed the database.
 
 Here is the hookfile (tests/dredd/hooks/hookfile.php)
 ```php
 <?php
 
-use App\User;
 use Dredd\Hooks;
-use Illuminate\Database\Capsule\Manager;
-use Laracasts\TestDummy\Factory;
+use Illuminate\Support\Facades\Artisan;
 
-// instantiate class that will interact with the database
-$manager = new Manager();
+require __DIR__ . '/../../../vendor/autoload.php';
 
-// get database configuration.  SQLite was used for this and lives at storage/database.sqlite
-$config = require __DIR__ . "/../../../config/database.php";
+$app = require __DIR__ . '/../../../bootstrap/app.php';
 
-// Add database connection, set global for Laracasts\TestDummy\Factory, and begin transaction
-$manager->addConnection($config['connections']['sqlite']);
-$manager->bootEloquent();
-$manager->setAsGlobal();
-$manager->getConnection()->beginTransaction();
+$app->make(\Illuminate\Contracts\Console\Kernel::class)->bootstrap();
 
-$factory = new Factory(__DIR__ . "/../../../tests/factories");
+Hooks::beforeEach(function (&$transaction) use ($app) {
+    $app->make('db')->beginTransaction();
+});
+
+Hooks::afterEach(function (&$transaction) use ($app) {
+    $app->make('db')->rollback();
+});
 
 Hooks::before('/users > GET', function(&$transaction) {
 
-    // seed the database with a user
-    Factory::create(User::class, [
-        'name' => 'Dom',
-        'email' => 'ddelnano@gmail.com'
-    ]);
-});
-
-Hooks::after('/users > GET', function(&$transaction) use($manager) {
-
-    // rollback database so data is not persisted
-    $manager->getConnection()->rollback();
+    factory(\App\User::class)->create([
+            'name' => 'Dom',
+            'email' => 'ddelnano@gmail.com',
+        ]
+    );
 });
 ```
 
