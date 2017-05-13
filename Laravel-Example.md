@@ -6,7 +6,7 @@ It shows how dredd-hooks-php can be utilized to seed a database for API endpoint
 
 All of the files referenced in this section assume the root directory is `examples/laravel`
 
-The laravel.apib file 
+The `laravel.apib` file 
 
 ```
 # My Api
@@ -30,7 +30,7 @@ The laravel.apib file
         }
 ```
 
-The laravel routes file (app/Http/routes.php)
+The laravel routes file (`app/Http/routes.php`)
 
 ```php
 <?php
@@ -77,7 +77,7 @@ This file defines the two routes expected in the api blueprint file.  As you can
 
 The following hookfile uses Laravel's built in factory function to seed the database.
 
-Here is the hookfile (tests/dredd/hooks/hookfile.php)
+Here is the hookfile (`tests/dredd/hooks/hookfile.php`)
 ```php
 <?php
 
@@ -108,7 +108,7 @@ Hooks::before('/users > GET', function(&$transaction) {
 });
 ```
 
-##Running the example
+## Running the example
 1. Install dredd globally
 `npm install -g dredd`
 
