@@ -2,7 +2,7 @@ The following is an example Laravel application that is tested using Dredd and d
 
 It shows how dredd-hooks-php can be utilized to seed a database for API endpoints being tested by Dredd.
 
-##Important details
+## Important details
 
 All of the files referenced in this section assume the root directory is `examples/laravel`
 
