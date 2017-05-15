@@ -1,6 +1,6 @@
 The dredd-hooks-php tool makes it easy to hook into Dredd's events.
 
-###Dredd-hooks-php Behind the Scenes
+### Dredd-hooks-php Behind the Scenes
 
 dredd-hooks-php is a command line program that interfaces with Dredd.  When it is run the follow occurs:
 
